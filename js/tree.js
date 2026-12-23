@@ -134,7 +134,7 @@
   // ------------------------------------------------------------------ one family, top to bottom
   function familyView(line) {
     const info = D.home.lines[line];
-    const shown = new Set();
+    const shown = new Set(), told = new Set();
     const spines = info.spines.map(([title, path]) => {
       const steps = path.map((id, i) => {
         const next = path[i + 1];
@@ -144,7 +144,11 @@
         [id, mate].forEach((x) => x && shown.add(x));
         const pair = h('div', { class: 'step', 'data-rise': '' },
           mate ? couple(id, mate, 'm', { year: true }) : h('div', { class: 'couple solo' }, card(id, 'm')));
-        if (!kids.filter((k) => k !== next).length) return pair;
+        // where two lines of descent meet, the children are listed only the first time
+        const uid = mate ? D.uid(id, mate) : id;
+        const again = told.has(uid);
+        told.add(uid);
+        if (again || !kids.filter((k) => k !== next).length) return pair;
         kids.forEach((k) => shown.add(k));
         pair.append(h('div', { class: 'kids compact' },
           h('div', { class: 'kidgrid' }, byAge(kids).map((k) => card(k, 'xs', { direct: k === next })))));
