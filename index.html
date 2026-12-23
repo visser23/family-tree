@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Family history</title>
+<meta name="theme-color" content="#10262a">
+<link rel="preload" href="fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<div id="gate" class="gate" hidden>
+  <form id="gate-form" class="gate-card">
+    <h1>Family history</h1>
+    <p>This is a private family site. Enter the family password to open it.</p>
+    <input type="text" name="username" autocomplete="username" value="family" class="sr" tabindex="-1" aria-hidden="true" readonly>
+    <label for="gate-pw">Password</label>
+    <div class="gate-row">
+      <input id="gate-pw" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      <button type="button" id="gate-show" aria-pressed="false">Show</button>
+    </div>
+    <label class="gate-keep"><input type="checkbox" id="gate-keep" checked> Stay signed in on this device</label>
+    <button type="submit" class="btn wide">Open</button>
+    <p id="gate-msg" class="gate-msg" role="status"></p>
+  </form>
+</div>
+
+<a class="skip" href="#view">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="mark" href="#/">Family history</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#/" data-nav="tree">Tree</a>
+    <a href="#/stories" data-nav="stories">Stories</a>
+    <a href="#/timeline" data-nav="timeline">Timeline</a>
+    <a href="#/photos" data-nav="photos">Photos</a>
+  </nav>
+  <button class="searchbtn" id="open-search" type="button" aria-keyshortcuts="/">Search</button>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" role="dialog" aria-label="Details" hidden>
+  <div class="drawer-bar">
+    <a id="drawer-tree" class="btn quiet" href="#/">Show in tree</a>
+    <button type="button" id="drawer-close" class="btn">Close</button>
+  </div>
+  <div id="drawer-body" class="drawer-body" tabindex="-1"></div>
+</aside>
+
+<dialog id="search" class="sheet" aria-label="Search">
+  <form class="searchform" role="search" method="dialog">
+    <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name, place or word" aria-label="Search">
+    <button type="button" class="plain" id="close-search">Close</button>
+  </form>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+
+<dialog id="lightbox" class="lightbox" aria-label="Photograph">
+  <div class="lb-body">
+    <img id="lb-img" alt="">
+    <div class="lb-side">
+      <div class="lb-nav">
+        <button type="button" class="plain" id="lb-prev">Previous</button>
+        <button type="button" class="plain" id="lb-next">Next</button>
+        <button type="button" class="plain" id="lb-close" autofocus>Close</button>
+      </div>
+      <p id="lb-cap"></p>
+      <p id="lb-credit" class="lb-small"></p>
+      <p id="lb-people" class="lb-small"></p>
+      <p class="lb-small"><a id="lb-full" href="#" target="_blank" rel="noopener">Open full size</a></p>
+    </div>
+  </div>
+</dialog>
+
+<noscript><p class="noscript">This site needs JavaScript switched on.</p></noscript>
+
+<script src="js/util.js"></script>
+<script src="js/vault.js"></script>
+</body>
+</html>
